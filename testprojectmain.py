@@ -1,5 +1,8 @@
 import random as rn
 
+
+
+
 class Student:
     dict_ok = {}
     dict_lost = {}
@@ -171,9 +174,24 @@ class search_save(Student):
         file_open_a.write("ESM DANESH AMOOZAN  + NOMRE + RANDOM CODE : ".center(130)+"\n\n\n")
 
         for num,(key,value) in enumerate(Student.dict2_moadel.items()):
-            file_open_a.write(f"{num} _ {key.upper()} : {value} , SHOMARE : {Student.student_codes_random[key]}"+"\n\n\n")
+            file_open_a.write(f"{num} __ {key.upper()} : {value} , SHOMARE : {Student.student_codes_random[key]}"+"\n\n\n")
 
         file_open_a.close()
+
+    def sec_saving(self):
+        students = Student.graduated_list + Student.faild_list
+        count = rn.sample(range(1, 101), len(students))
+        count_zero = 0
+        for i in students:
+            Student.student_codes_random[i] = count[count_zero]
+            count_zero +=1
+        file_open_a = open("Student.txt","w")
+        file_open_a.write("ESM DANESH AMOOZAN  + NOMRE + RANDOM CODE : ".center(130)+"\n\n\n")
+            
+        for num,(key,value) in enumerate(Student.dict2_moadel.items()):
+            file_open_a.write(f"{num} _ {key.upper()} : {value} , SHOMARE : {Student.student_codes_random[key]}"+"\n\n\n")
+        file_open_a.close()
+
             
     def searching_sec(self):
         
@@ -187,7 +205,6 @@ class search_save(Student):
                         print("danesh amooz peida nashod")
 
         
-
 
 class edit(Student):
     def Editing(self):
@@ -208,32 +225,26 @@ class edit(Student):
 
                         if entry2 in Student.student_codes_random:
                             Student.student_codes_random.pop(entry2)
-
                         if entry2 in Student.dict_moadel:
                             Student.dict_moadel.pop(entry2)
-
                         if entry2 in Student.dict_ok:
                             Student.dict_ok.pop(entry2)
-
                         if entry2 in Student.dict_lost:
                             Student.dict_lost.pop(entry2)
                         if entry2 in Student.list_ok:
                             Student.list_ok.remove(entry2)
-
                         if entry2 in Student.list_lost:
                             Student.list_lost.remove(entry2)
-
                         if entry2 in Student.zero:
                             Student.zero.remove(entry2)
                         if entry2 in Student.graduated_list:
                             Student.graduated_list.remove(entry2)
-
                         if entry2 in Student.faild_list:
                             Student.faild_list.remove(entry2)
                         
                         return Student.dict2_moadel
                     else:
-                        print("Try again")
+                        print("Dobare talash kon")
 
             elif entry == "edit":
                 for i in Student.dict2_moadel:
@@ -241,9 +252,41 @@ class edit(Student):
 
                 name1 = input("esmi ke mikhai edit koni ro vared kon > ")
                 if name1 in Student.dict2_moadel:
-                    student_name = Student(name1)
+
+                    if name1 in Student.list_ok:
+                        Student.list_ok.remove(name1)
+                    if name1 in Student.list_lost:
+                        Student.list_lost.remove(name1)
+                    if name1 in Student.zero:
+                        Student.zero.remove(name1)
+                    if name1 in Student.graduated_list:
+                        Student.graduated_list.remove(name1)
+                    if name1 in Student.faild_list:
+                        Student.faild_list.remove(name1)
+                    if name1 in Student.dict_ok:
+                        Student.dict_ok.pop(name1)
+                    if name1 in Student.dict_lost:
+                        Student.dict_lost.pop(name1)
+                    if name1 in Student.dict_moadel:
+                        Student.dict_moadel.pop(name1)
+                    if name1 in Student.dict2_moadel:
+                        Student.dict2_moadel.pop(name1)
+                    while True :
+                        try:
+                            age1 = int(input("Sen khod ra vared konid"))
+                            break
+                        except ValueError: 
+                            print("Dobare sen ra vard konid")
+                    
+                    student_name = Student(name1,age1)
                     student_name.take_exams()
                     student_name.enter()
                     student_name.sabt()
+                    Student.list_sort.clear()
+                    Moadel(name1).moadel()
+                    Moadel(name1).ghaboli()
+                    sorting_moadel(name1).sorting()
+                    search_save(name1).sec_saving()
+
                 else:
-                    print("student peida nashod")
+                    print("Danesh amooz peida nashod")
