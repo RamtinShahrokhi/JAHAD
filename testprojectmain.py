@@ -1,7 +1,5 @@
 import random as rn
-
-
-
+import time
 
 class Student:
     dict_ok = {}
@@ -23,16 +21,19 @@ class Student:
         self.exams = 0
         self.age = age
 
+
     def take_exams(self):
+
         while True:
             try:
-                self.exams = int(input("chand ta emtehan tamoom kardi?"))
+
+                self.exams = int(input("chand ta emtehan tamoom kardi? "))
                 if self.exams >= 0 :
                     break
                 else:
-                    print("Adad manfi ghabool nist")
+                    print("Adad manfi ghabool nist ")
             except ValueError:
-                print("Lotfan yek meghdar int bede")
+                print("Lotfan yek meghdar int bede ")
 
     def enter(self):
         while True:
@@ -57,11 +58,12 @@ class Student:
             try:
                 score = float(input(f"nomre {dars} ra vared kon "))
                 if score>=0 and score <=20:
+                    time.sleep(1)
                     return score
                 else: 
-                    print("Nomre baiad bein 0 ta 20 bashad")
-            except ValueError:
-                print("meghdar dorost vared kon")
+                    print("Nomre baiad bein 0 ta 20 bashad ")
+            except :
+                print("meghdar dorost vared kon ")
         
     def sabt(self):
         if self.name in Student.list_ok:
@@ -134,7 +136,8 @@ class Moadel(Student):
        
 class sorting_moadel(Student):
     def sorting(self):
-
+        Student.list_sort.clear()
+        Student.dict2_moadel.clear()
         for i in Student.dict_moadel:
             Student.list_sort.append([self.dict_moadel[i], i])
 
@@ -145,7 +148,7 @@ class sorting_moadel(Student):
 
         return Student.dict2_moadel
             
-class search_save(Student):
+class search_save():
     def random_searching(self):
         while True:
             search_name = input("esmi ke nomaratesh ro mikhai bedooni begooo")
@@ -178,21 +181,6 @@ class search_save(Student):
 
         file_open_a.close()
 
-    def sec_saving(self):
-        students = Student.graduated_list + Student.faild_list
-        count = rn.sample(range(1, 101), len(students))
-        count_zero = 0
-        for i in students:
-            Student.student_codes_random[i] = count[count_zero]
-            count_zero +=1
-        file_open_a = open("Student.txt","w")
-        file_open_a.write("ESM DANESH AMOOZAN  + NOMRE + RANDOM CODE : ".center(130)+"\n\n\n")
-            
-        for num,(key,value) in enumerate(Student.dict2_moadel.items()):
-            file_open_a.write(f"{num} _ {key.upper()} : {value} , SHOMARE : {Student.student_codes_random[key]}"+"\n\n\n")
-        file_open_a.close()
-
-            
     def searching_sec(self):
         
         while True:
@@ -282,11 +270,11 @@ class edit(Student):
                     student_name.take_exams()
                     student_name.enter()
                     student_name.sabt()
-                    Student.list_sort.clear()
                     Moadel(name1).moadel()
                     Moadel(name1).ghaboli()
-                    sorting_moadel(name1).sorting()
-                    search_save(name1).sec_saving()
+                    return 
+
 
                 else:
                     print("Danesh amooz peida nashod")
+
