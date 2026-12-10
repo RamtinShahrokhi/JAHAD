@@ -7,7 +7,7 @@ import pandas
 import pd
 from fontTools.varLib.instancer import names
 from matplotlib import pyplot as plt
-imort pandas as pd
+import pandas as pd
 class Student_page:
     def __init__(self):
         self.students = []
@@ -203,9 +203,9 @@ class Student_page:
             ax[0,0].set_title("ghad danesh amozan")
             ax[0,0].set_xlabel("Name")
             ax[0,0].set_ylabel("Height")
-            ax[0,0].bar(char_names, char_heights, color="blue", label="Height")
+            ax[0,0].bar(char_names, char_heights, color="blue", label="Height",width=0.4)
             ax[0,0].legend(loc="upper right")
-            ax[0,1].bar(char_names, char_weights, color="red", label="Weight")
+            ax[0,1].bar(char_names, char_weights, color="red", label="Weight",width=0.4)
             ax[0,1].legend(loc="upper right")
             ax[0,1].set_title("vazn danesh amoozan")
             ax[0,1].set_xlabel("Name")
@@ -213,19 +213,17 @@ class Student_page:
             ax[1,0].set_title("shakhes bmi")
             ax[1,0].set_xlabel("Name")
             ax[1,0].set_ylabel("BMI")
-            ax[1,0].bar(char_names, char_bmi, color="green", label="Bmi")
+            ax[1,0].bar(char_names, char_bmi, color="green", label="Bmi",width=0.4)
             ax[1,0].legend(loc="upper right")
+            char_labels = ["Total height", "Total weight", "Total Bmi"]
+            char_values = np.array([np.sum(char_heights),np.sum(char_weights),np.sum(char_bmi)])
 
-
-
-
-
-
-
-
-
-
-
+            ax[1,1].set_title("Shakhes koli")
+            ax[1,1].set_xlabel("Student names")
+            ax[1,1].set_ylabel("Total values")
+            ax[1,1].grid(True, linestyle="--", alpha=0.5)
+            ax[1,1].scatter(char_labels,char_values, c=["orange","red","gray"])
+            ax[1,1].plot(char_labels, char_values, c="black",alpha=0.3)
             plt.show()
 
 
@@ -267,4 +265,6 @@ class Rooting(Student_page):
         button_bmi = tk.Button(self.root,text="Bmi",command=self.bmi_calculate).pack(pady=5)
 
         button_numpy = tk.Button(self.root,text="numpy analysis",command=self.numpy_analysis).pack(pady=5)
+        button_charts = tk.Button(self.root,text="Charts",command=self.charts).pack(pady=5)
+
 app = Rooting()
