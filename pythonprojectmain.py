@@ -221,6 +221,11 @@ class Student_page:
 
 
 
+
+
+
+
+
             plt.show()
 
 
