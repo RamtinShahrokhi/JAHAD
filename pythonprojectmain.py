@@ -5,6 +5,7 @@ import random as rn
 import csv
 from matplotlib import pyplot as plt
 import pandas as pd
+import os
 class Student_page:
     def __init__(self):
         self.students = []
@@ -157,7 +158,7 @@ class Student_page:
             height = float(self.entry_height.get())
             if weight<=0 or height <=0:
                 messagebox.showerror("Khata", "ghad ya vazn baiad bishtar az 0 bashad")
-                return 
+                return
         except :
             messagebox.showerror("Khata","ghad va vazn baiad int ya float bashad")
             return
@@ -224,14 +225,22 @@ class Student_page:
             ax[1,1].scatter(char_labels,char_values, c=["orange","red","gray"])
             ax[1,1].plot(char_labels, char_values, c="black",alpha=0.3)
             plt.show()
+    def pandas_an(self):
+        if len(self.students) == 0:
+            messagebox.showerror("khata", "danesh amoozi peida nashod")
+            return
+        else:
+            df = pd.DataFrame(self.students)
+            df["Bmi"]=df["height"]/(df["weight"]**2)
 
+            messagebox.showinfo("Students", df.to_string(index=False,col_space=20))
 
 class Rooting(Student_page):
     def __init__(self):
         super().__init__()
         self.root = tk.Tk()
         self.root.title("Student page")
-        self.root.geometry("420x510")
+        self.root.geometry("450x560")
         self.root_name()
         self.root_height()
         self.root_weight()
@@ -265,5 +274,8 @@ class Rooting(Student_page):
 
         button_numpy = tk.Button(self.root,text="numpy analysis",command=self.numpy_analysis).pack(pady=5)
         button_charts = tk.Button(self.root,text="Charts",command=self.charts).pack(pady=5)
+        button_panda = tk.Button(self.root,text="Pandas analysis",command=self.pandas_an).pack(pady=5)
+
+
 
 app = Rooting()
