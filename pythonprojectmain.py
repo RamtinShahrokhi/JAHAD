@@ -217,6 +217,10 @@ class Student_page:
             ax[1,0].legend(loc="upper right")
 
 
+
+
+
+
             plt.show()
 
 
