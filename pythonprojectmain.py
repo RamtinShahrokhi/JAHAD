@@ -3,9 +3,6 @@ import numpy as np
 from tkinter import messagebox
 import random as rn
 import csv
-import pandas
-import pd
-from fontTools.varLib.instancer import names
 from matplotlib import pyplot as plt
 import pandas as pd
 class Student_page:
@@ -158,7 +155,9 @@ class Student_page:
         try:
             weight = float(self.entry_weight.get())
             height = float(self.entry_height.get())
-
+            if weight<=0 or height <=0:
+                messagebox.showerror("Khata", "ghad ya vazn baiad bishtar az 0 bashad")
+                return 
         except :
             messagebox.showerror("Khata","ghad va vazn baiad int ya float bashad")
             return
@@ -219,8 +218,8 @@ class Student_page:
             char_values = np.array([np.sum(char_heights),np.sum(char_weights),np.sum(char_bmi)])
 
             ax[1,1].set_title("Shakhes koli")
-            ax[1,1].set_xlabel("Student names")
-            ax[1,1].set_ylabel("Total values")
+            ax[1,1].set_xlabel("Titles")
+            ax[1,1].set_ylabel("Values")
             ax[1,1].grid(True, linestyle="--", alpha=0.5)
             ax[1,1].scatter(char_labels,char_values, c=["orange","red","gray"])
             ax[1,1].plot(char_labels, char_values, c="black",alpha=0.3)
