@@ -240,6 +240,12 @@ class Student_page:
 
             messagebox.showinfo("Students", df.to_string(index=False,col_space=20))
     def deleting(self):
+        self.del_root = tk.Tk()
+        self.del_root.geometry("300x350")
+        self.del_root.title("Deleting page")
+
+        button_delete = tk.Button(self.del_root,text="Delete All",command=self.deleting_all).pack(pady=5)
+    def deleting_all(self):
         if len(self.students) == 0:
             messagebox.showerror("Error","daneshamoozi baray hazf vojood nadarad")
             return
@@ -248,6 +254,7 @@ class Student_page:
             if answer == True:
                 self.students.clear()
                 messagebox.showinfo("Tamam","Hame pak shodand")
+                self.del_root.destroy()
 
 class Rooting(Student_page):
     def __init__(self):
@@ -259,6 +266,7 @@ class Rooting(Student_page):
         self.root_height()
         self.root_weight()
         self.button()
+
         self.root.mainloop()
 
     def root_name(self):
@@ -289,7 +297,7 @@ class Rooting(Student_page):
         button_numpy = tk.Button(self.root,text="numpy analysis",command=self.numpy_analysis).pack(pady=5)
         button_charts = tk.Button(self.root,text="Charts",command=self.charts).pack(pady=5)
         button_panda = tk.Button(self.root,text="Pandas analysis",command=self.pandas_an).pack(pady=5)
-        button_delete = tk.Button(self.root,text="Delete All",command=self.deleting).pack(pady=5)
+        button_delete = tk.Button(self.root,text="Delete",command=self.deleting).pack(pady=5)
 
 
 
