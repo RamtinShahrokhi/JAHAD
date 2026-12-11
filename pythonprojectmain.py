@@ -23,8 +23,13 @@ class Student_page:
             "height": height,
             "weight": weight}
         self.students.append(student)
-        messagebox.showinfo("Doorood","danesh amooz add shod")
 
+        self.entry_weight.delete(0, tk.END)
+        self.entry_name.delete(0, tk.END)
+
+        self.entry_height.delete(0, tk.END)
+
+        messagebox.showinfo("Doorood","danesh amooz add shod")
 
     def average_height(self):
         if len(self.students) == 0:
@@ -234,6 +239,9 @@ class Student_page:
             df["Bmi"]=df["height"]/(df["weight"]**2)
 
             messagebox.showinfo("Students", df.to_string(index=False,col_space=20))
+    def deleting(self):
+        if len(self.students) == 0:
+            messagebox.showerror("Error","daneshamoozi baray hazf vojood nadarad")
 
 class Rooting(Student_page):
     def __init__(self):
